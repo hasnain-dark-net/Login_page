@@ -1,246 +1,126 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Hacker Login — Demo</title>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Training Login — HasnainDarknet (Demo)</title>
 <style>
-:root{
-  --bg:#010a06;
-  --green:#32ff7e;
-  --muted: rgba(255,255,255,0.06);
-  --card-bg: rgba(0,0,0,0.5);
-}
-html,body{height:100%;margin:0;font-family: "Courier New", Courier, monospace;background:var(--bg);color:var(--green);overflow:hidden}
-/* full-canvas binary */
-canvas#matrix {
-  position:fixed;
-  inset:0;
-  z-index:0;
-  display:block;
-}
+  @keyframes glow {
+    0% { text-shadow: 0 0 5px #39ff14, 0 0 10px #39ff14, 0 0 20px #39ff14; }
+    100% { text-shadow: 0 0 20px #39ff14, 0 0 40px #39ff14, 0 0 60px #39ff14; }
+  }
 
-/* top "terminal" strip */
-.terminal {
-  position:fixed;
-  top:12px;
-  left:12px;
-  font-size:13px;
-  z-index:3;
-  background: linear-gradient(90deg, rgba(0,0,0,0.45), rgba(0,0,0,0.12));
-  padding:8px 12px;
-  border-radius:8px;
-  border:1px solid rgba(50,255,126,0.08);
-  box-shadow:0 6px 18px rgba(0,0,0,0.5);
-  color:var(--green);
-}
+  :root {
+    --neon:#39ff14;
+    --bg:#000;
+    --input-bg:#0a0a0a;
+  }
 
-/* centered login card */
-.wrap {
-  position:relative;
-  z-index:2;
-  height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-}
-.card {
-  width:100%;
-  max-width:420px;
-  background: linear-gradient(180deg, rgba(0,0,0,0.65), rgba(0,0,0,0.55));
-  border-radius:12px;
-  padding:28px;
-  border:1px solid rgba(50,255,126,0.06);
-  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
-  backdrop-filter: blur(6px) saturate(120%);
-}
-.title { font-size:18px; margin-bottom:8px; color:var(--green); letter-spacing:1px; }
-.subtitle { font-size:12px; color:rgba(50,255,126,0.7); margin-bottom:18px; }
+  * {
+    box-sizing:border-box;
+    font-family:"Courier New", monospace;
+  }
 
-label{display:block;font-size:12px;margin:8px 0 6px;color:rgba(50,255,126,0.9);}
-input[type="email"], input[type="password"]{
-  width:100%;
-  padding:12px 12px;
-  border-radius:8px;
-  border:1px solid rgba(50,255,126,0.08);
-  background: rgba(0,0,0,0.25);
-  color:var(--green);
-  outline:none;
-  font-size:14px;
-}
-input::placeholder { color: rgba(50,255,126,0.35); }
-input:focus { box-shadow: 0 0 0 6px rgba(50,255,126,0.03); border-color: rgba(50,255,126,0.28); }
+  body {
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: radial-gradient(circle at center, #020202, #000 70%);
+    color:var(--neon);
+  }
 
-.btn {
-  margin-top:14px;
-  width:100%;
-  padding:12px;
-  border-radius:8px;
-  border:1px solid rgba(50,255,126,0.14);
-  background:linear-gradient(90deg, rgba(50,255,126,0.12), rgba(50,255,126,0.08));
-  color:var(--green);
-  font-weight:700;
-  cursor:pointer;
-}
-.small { font-size:12px; color:rgba(50,255,126,0.6); margin-top:12px; text-align:center; }
+  .wrap {
+    width:380px;
+    padding:32px;
+    border-radius:14px;
+    background:rgba(0,0,0,0.85);
+    border:1px solid rgba(57,255,20,0.4);
+    box-shadow:0 0 25px rgba(57,255,20,0.15), inset 0 0 10px rgba(57,255,20,0.1);
+    text-align:left;
+    animation: glow 2s infinite alternate;
+  }
 
-/* animated "hacker lines" inside card (decorative) */
-.glitch {
-  height:6px;
-  margin-bottom:14px;
-  background: linear-gradient(90deg, rgba(50,255,126,0.07), transparent);
-  position:relative;
-  overflow:hidden;
-  border-radius:4px;
-}
-.glitch:before{
-  content:"";
-  position:absolute;left:-40%;top:0;height:100%;width:40%;
-  background: linear-gradient(90deg, rgba(50,255,126,0.14), rgba(50,255,126,0.28));
-  animation: sweep 2.2s linear infinite;
-  filter: blur(4px);
-}
-@keyframes sweep{ to { left:120%; } }
+  h1 {
+    margin:0 0 16px;
+    font-size:24px;
+    color:var(--neon);
+    text-align:center;
+    letter-spacing:1px;
+  }
 
-/* tiny footer note */
-.note { font-size:11px; color: rgba(50,255,126,0.35); margin-top:8px; text-align:center; }
+  label {
+    display:block;
+    margin:12px 0 6px;
+    font-size:14px;
+    color:var(--neon);
+  }
 
-/* responsive */
-@media (max-width:480px){
-  .card{padding:18px}
-  .terminal{font-size:12px;padding:6px 8px}
-}
+  input[type="text"], input[type="password"] {
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    border:1px solid rgba(57,255,20,0.25);
+    background:var(--input-bg);
+    color:var(--neon);
+    outline:none;
+    transition:0.2s;
+  }
+  input:focus {
+    border-color:var(--neon);
+    box-shadow:0 0 8px var(--neon);
+  }
+
+  button {
+    width:100%;
+    padding:12px;
+    margin-top:18px;
+    border-radius:8px;
+    border:none;
+    background:var(--neon);
+    color:#001;
+    font-weight:700;
+    font-size:15px;
+    cursor:pointer;
+    transition:transform 0.2s, box-shadow 0.2s;
+  }
+  button:hover {
+    transform:scale(1.03);
+    box-shadow:0 0 18px var(--neon);
+  }
+
+  p.note {
+    font-size:12px;
+    color:#9edc9e;
+    margin-top:14px;
+    text-align:center;
+  }
+  footer {
+    margin-top:16px;
+    font-size:12px;
+    color:#6f8b6f;
+    text-align:center;
+  }
 </style>
 </head>
 <body>
-<canvas id="matrix"></canvas>
+  <div class="wrap">
+    <h1>HasnainDarknet</h1>
 
-<div class="terminal" aria-hidden="true">
-  <span id="termTxt">> initializing binary stream...</span>
-</div>
+    <!-- This is only front-end, safe for demo -->
+    <form method="post" action="/login">
+      <label for="u">Email / Username</label>
+      <input id="u" name="uname" type="text" placeholder="user@example.com" required>
 
-<div class="wrap">
-  <form class="card" id="loginForm" autocomplete="on" novalidate>
-    <div class="glitch" aria-hidden="true"></div>
-    <div class="title">SYSTEM ACCESS</div>
-    <div class="subtitle">Enter credentials — aesthetic demo only</div>
+      <label for="p">Password</label>
+      <input id="p" name="pass" type="password" placeholder="••••••••" required>
 
-    <label for="email">EMAIL</label>
-    <input id="email" name="email" type="email" placeholder="hacker@matrix.local" required>
+      <button type="submit">Sign in</button>
+    </form>
 
-    <label for="password">PASSWORD</label>
-    <input id="password" name="password" type="password" placeholder="●●●●●●●" minlength="6" required>
-
-    <button type="submit" class="btn" id="submitBtn">Login</button>
-
-    <div class="small">Demo only — do not use to impersonate services.</div>
-    <div class="note">Please Subcribe My YouTube Channel HasnainDarkNet💻💀</div>
-  </form>
-</div>
-
-<script>
-/* ---------------------------
-   Matrix-style binary rain
---------------------------- */
-const canvas = document.getElementById('matrix');
-const ctx = canvas.getContext('2d');
-let W = canvas.width = innerWidth;
-let H = canvas.height = innerHeight;
-const fontSize = 14;
-let columns = Math.floor(W / fontSize);
-let drops = new Array(columns).fill(0);
-const chars = "01";
-
-function updateDimensions(){
-  W = canvas.width = innerWidth;
-  H = canvas.height = innerHeight;
-  columns = Math.floor(W / fontSize);
-  drops = new Array(columns).fill(0);
-}
-addEventListener('resize', updateDimensions);
-
-function draw(){
-  ctx.fillStyle = "rgba(1,10,6,0.12)";
-  ctx.fillRect(0,0,W,H);
-
-  ctx.fillStyle = "#00ff79";
-  ctx.font = fontSize + "px monospace";
-
-  for (let i=0;i<drops.length;i++){
-    const text = chars[Math.floor(Math.random()*chars.length)];
-    const x = i * fontSize;
-    const y = drops[i] * fontSize;
-    ctx.fillStyle = (Math.random() > 0.97) ? "#baffd6" : "#32ff7e";
-    ctx.fillText(text, x, y);
-    if (y > H && Math.random() > 0.975) drops[i] = 0;
-    drops[i]++;
-  }
-  requestAnimationFrame(draw);
-}
-draw();
-
-/* Terminal top text */
-const termTxt = document.getElementById('termTxt');
-const messages = [
-  "> initializing binary stream...",
-  "> handshake established",
-  "> loading modules: [auth][ui][crypto]",
-  "> stream stable — listening",
-];
-let m=0;
-function cycleMsg(){
-  termTxt.textContent = messages[m];
-  m = (m+1) % messages.length;
-  setTimeout(cycleMsg, 2500 + Math.random()*1500);
-}
-cycleMsg();
-
-/* ---------------------------
-   Client-side demo login
---------------------------- */
-const form = document.getElementById('loginForm');
-const submitBtn = document.getElementById('submitBtn');
-
-function validateEmail(email){
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
-
-form.addEventListener('submit', e => {
-  e.preventDefault();
-  submitBtn.disabled = true;
-  submitBtn.textContent = 'SCANNING...';
-
-  const email = form.email.value.trim();
-  const pass = form.password.value;
-
-  setTimeout(() => {
-    if (!email || !validateEmail(email)) {
-      alert('Invalid email (demo).');
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'INITIATE';
-      return;
-    }
-    if (pass.length < 6) {
-      alert('Password must be at least 6 characters.');
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'INITIATE';
-      return;
-    }
-
-    // ✅ Hacker-style effect: card turns black
-    const card = document.querySelector('.card');
-    card.style.transition = "background 1s, color 1s";
-    card.style.background = "black";
-    card.style.color = "#00ff00";
-    card.innerHTML = `
-      <h2 style="text-align:center;">ACCESS GRANTED</h2>
-      <p style="text-align:center;">SYSTEM BREACH SUCCESSFUL...</p>
-      <p style="text-align:center;">Hacker Demo Mode</p>
-    `;
-
-  }, 800);
-});
-</script>
+    <p class="note">Forget Password</p>
+    <footer>© HasnainDarknet • Lab Demo</footer>
+  </div>
 </body>
 </html>
